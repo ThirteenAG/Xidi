@@ -37,6 +37,7 @@
 #include "VirtualDirectInputEffect.h"
 
 #include "Extensions/VirtualDirectInputDevice.inl"
+#include "Extensions/ActionMapping.inl"
 
 /// Logs a DirectInput interface method invocation and returns.
 #define LOG_INVOCATION_AND_RETURN(result, severity)                                                        \
@@ -1722,6 +1723,8 @@ namespace Xidi
         ZeroMemory(&rgdod[i], sizeof(rgdod[i]));
         rgdod[i].dwOfs = dataFormat->GetOffsetForElement(event.data.element)
                              .value(); // A value should always be present.
+        if (auto action = actionData.find(rgdod[i].dwOfs); action != actionData.end())
+          rgdod[i].uAppData = action->second;
         rgdod[i].dwTimeStamp = event.timestamp;
         rgdod[i].dwSequence = event.sequence;
 
@@ -2246,6 +2249,7 @@ namespace Xidi
     // Use the event filter to prevent the controller from buffering any events that correspond to
     // elements with no offsets.
     auto lock = controller->Lock();
+    actionData.clear();
     controller->EventFilterAddAllElements();
 
     for (int i = 0; i < (int)Controller::EAxis::Count; ++i)
@@ -2499,7 +2503,8 @@ namespace Xidi
       DWORD dwFlags)
   {
     constexpr Infra::Message::ESeverity kMethodSeverity = Infra::Message::ESeverity::Info;
-    LOG_INVOCATION_AND_RETURN(DIERR_UNSUPPORTED, kMethodSeverity);
+    const auto result = Extensions::BuildActionMap<diVersion>(this, lpdiaf, dwFlags);
+    LOG_INVOCATION_AND_RETURN(result, kMethodSeverity);
   }
 
   template <EDirectInputVersion diVersion>
@@ -2519,7 +2524,8 @@ namespace Xidi
       DWORD dwFlags)
   {
     constexpr Infra::Message::ESeverity kMethodSeverity = Infra::Message::ESeverity::Info;
-    LOG_INVOCATION_AND_RETURN(DIERR_UNSUPPORTED, kMethodSeverity);
+    const auto result = Extensions::SetActionMap<diVersion>(this, lpdiActionFormat, dwFlags, this->actionData);
+    LOG_INVOCATION_AND_RETURN(result, kMethodSeverity);
   }
 
   template class VirtualDirectInputDeviceBase<EDirectInputVersion::k8A>;

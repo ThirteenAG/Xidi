@@ -12,6 +12,7 @@
 #pragma once
 
 #include <atomic>
+#include <map>
 #include <memory>
 #include <optional>
 
@@ -215,6 +216,10 @@ namespace Xidi
 
     /// Data format specification for communicating with the DirectInput application.
     std::unique_ptr<DataFormat> dataFormat;
+
+    /// Application data of the actions set by SetActionMap, by data format offset. Reported with
+    /// buffered events. Fork extension.
+    std::map<TOffset, UINT_PTR> actionData;
 
     /// Registry of all force feedback effect objects created by this object. Deliberately not
     /// type-safe to avoid a circular dependency between header files. Used exclusively to allow

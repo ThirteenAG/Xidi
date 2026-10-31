@@ -476,7 +476,7 @@ namespace Xidi
       DWORD dwFlags)
   {
     return Extensions::EnumDevicesBySemanticsFiltered<diVersion>(
-        this->underlyingDIObject, ptszUserName, lpdiActionFormat, lpCallback, pvRef, dwFlags);
+        this, this->underlyingDIObject, ptszUserName, lpdiActionFormat, lpCallback, pvRef, dwFlags);
   }
 
   template <EDirectInputVersion diVersion>

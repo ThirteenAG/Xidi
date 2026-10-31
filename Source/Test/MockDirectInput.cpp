@@ -115,6 +115,14 @@ namespace XidiTest
       LPVOID pvRef,
       DWORD dwFlags)
   {
-    TEST_FAILED_UNIMPLEMENTED_METHOD;
+    for (const auto& item : kMockSystemDevices)
+    {
+      DirectInputTypes<EDirectInputVersion::k8W>::IDirectInputDeviceCompatType* device = nullptr;
+      if (FAILED(CreateDevice(item.instance.guidInstance, &device, nullptr))) return DIERR_GENERIC;
+      const auto result = lpCallback(&item.instance, device, DIEDBS_MAPPEDPRI1, 0, pvRef);
+      device->Release();
+      if (result != DIENUM_CONTINUE) break;
+    }
+    return DI_OK;
   }
 } // namespace XidiTest

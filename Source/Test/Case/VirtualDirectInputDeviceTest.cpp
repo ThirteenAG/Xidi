@@ -2709,4 +2709,6 @@ namespace XidiTest
     TEST_ASSERT(DI_OK == diController.GetForceFeedbackState(&ffState));
     TEST_ASSERT(kDefaultFfState == ffState);
   }
+#include "Extensions/VirtualDirectInputDeviceTest.inl"
+
 } // namespace XidiTest

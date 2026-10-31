@@ -632,4 +632,6 @@ namespace XidiTest
             DIEDFL_ATTACHEDONLY | DIEDFL_FORCEFEEDBACK));
     TEST_ASSERT(enumerationState.EnumerationComplete());
   }
+#include "Extensions/WrapperIDirectInputTest.inl"
+
 } // namespace XidiTest
