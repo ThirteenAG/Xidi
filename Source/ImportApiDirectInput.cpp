@@ -26,6 +26,8 @@
 #include "Globals.h"
 #include "Strings.h"
 
+#include "Extensions/ImportApi.inl"
+
 /// Computes the index of the specified named function in the pointer array of the import table.
 #define IMPORT_TABLE_INDEX_OF(importTable, name)                                                   \
   (offsetof(decltype(importTable), named.##name) / sizeof(decltype(importTable)::ptr[0]))
@@ -186,7 +188,7 @@ namespace Xidi
                 L"Attempting to import DirectInput 8 functions from %s.",
                 libraryPath.data());
 
-            HMODULE loadedLibrary = LoadLibraryEx(libraryPath.data(), nullptr, 0);
+            HMODULE loadedLibrary = Extensions::LoadSystemLibrary(libraryPath.data());
             if (nullptr == loadedLibrary)
             {
               LogInitializeFailed(libraryPath.data());
@@ -218,7 +220,7 @@ namespace Xidi
                 L"Attempting to import DirectInput legacy functions from %s.",
                 libraryPath.data());
 
-            HMODULE loadedLibrary = LoadLibraryEx(libraryPath.data(), nullptr, 0);
+            HMODULE loadedLibrary = Extensions::LoadSystemLibrary(libraryPath.data());
             if (nullptr == loadedLibrary)
             {
               LogInitializeFailed(libraryPath.data());
